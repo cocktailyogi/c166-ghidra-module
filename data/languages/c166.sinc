@@ -1736,8 +1736,6 @@ define pcodeop __service_watchdog;
 # POP Rwn
 :pop ShortMemAddrW is ExtCountDec & op=0xFC & ShortMemAddrW {
 	Pop(ShortMemAddrW);
-	$(PSW_E) = (ShortMemAddrW == 0x8000);
-	setPostFlags(ShortMemAddrW);
 }
 
 # ------
@@ -1745,7 +1743,6 @@ define pcodeop __service_watchdog;
 # push Rwn
 :push ShortMemAddrW is ExtCountDec & op=0xEC & ShortMemAddrW {
 	Push(ShortMemAddrW);
-	setPostFlags(ShortMemAddrW);
 }
 
 # ------
